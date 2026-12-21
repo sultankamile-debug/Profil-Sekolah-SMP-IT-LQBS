@@ -1,0 +1,190 @@
+{
+  "entities": {
+    "SchoolSettings": {
+      "title": "SchoolSettings",
+      "description": "Public school profile, vision/mission, identity, principal welcome, logo, and contact configuration editable by administrators.",
+      "type": "object",
+      "properties": {
+        "schoolName": { "type": "string", "maxLength": 140 },
+        "shortName": { "type": "string", "maxLength": 40 },
+        "tagline": { "type": "string", "maxLength": 100 },
+        "footerTagline": { "type": "string", "maxLength": 120 },
+        "logoUrl": { "type": "string", "maxLength": 450000 },
+        "heroTitle": { "type": "string", "maxLength": 180 },
+        "heroSubtitle": { "type": "string", "maxLength": 300 },
+        "heroImageUrl": { "type": "string", "maxLength": 450000 },
+        "history": { "type": "string", "maxLength": 4000 },
+        "vision": { "type": "string", "maxLength": 600 },
+        "missions": { "type": "array" },
+        "goals": { "type": "array" },
+        "principalName": { "type": "string", "maxLength": 120 },
+        "principalTitle": { "type": "string", "maxLength": 120 },
+        "principalGreeting": { "type": "string", "maxLength": 4000 },
+        "campusCulture": { "type": "string", "maxLength": 3000 },
+        "identityNpsn": { "type": "string", "maxLength": 40 },
+        "identityAccreditation": { "type": "string", "maxLength": 80 },
+        "identityStatus": { "type": "string", "maxLength": 80 },
+        "identityProgram": { "type": "string", "maxLength": 120 },
+        "address": { "type": "string", "maxLength": 300 },
+        "whatsapp": { "type": "string", "maxLength": 24, "pattern": "^[0-9+\\-\\s]+$" },
+        "email": { "type": "string", "maxLength": 140 },
+        "instagram": { "type": "string", "maxLength": 200 },
+        "facebook": { "type": "string", "maxLength": 200 },
+        "tiktok": { "type": "string", "maxLength": 200 },
+        "mapsEmbedUrl": { "type": "string", "maxLength": 1000 },
+        "mapsLink": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolName", "shortName", "tagline", "heroTitle", "heroSubtitle", "vision", "updatedAt"]
+    },
+    "SpmbSettings": {
+      "title": "SpmbSettings",
+      "description": "Student admissions (SPMB) configuration editable by administrators without hardcoded invented fees or schedules.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 180 },
+        "subtitle": { "type": "string", "maxLength": 200 },
+        "academicYear": { "type": "string", "maxLength": 60 },
+        "isOpen": { "type": "boolean" },
+        "overview": { "type": "string", "maxLength": 2000 },
+        "requirements": { "type": "array" },
+        "flowSteps": { "type": "array" },
+        "feeInfo": { "type": "string", "maxLength": 2000 },
+        "scheduleInfo": { "type": "string", "maxLength": 2000 },
+        "note": { "type": "string", "maxLength": 1000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subtitle", "isOpen", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator registry document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 140 },
+        "role": { "type": "string", "enum": ["admin", "super_admin"] },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Photo gallery item for facilities, activities, campus environment, and student achievements.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 140 },
+        "category": { "type": "string", "enum": ["fasilitas", "kegiatan", "prestasi", "lingkungan"] },
+        "description": { "type": "string", "maxLength": 500 },
+        "imageUrl": { "type": "string", "maxLength": 450000 },
+        "facilityKey": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "imageUrl", "createdAt", "updatedAt"]
+    },
+    "NewsArticle": {
+      "title": "NewsArticle",
+      "description": "School news, activity documentation, and official announcements.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 180 },
+        "category": { "type": "string", "enum": ["berita", "kegiatan", "pengumuman"] },
+        "summary": { "type": "string", "maxLength": 400 },
+        "content": { "type": "string", "maxLength": 6000 },
+        "imageUrl": { "type": "string", "maxLength": 450000 },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "publishedDate": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "summary", "content", "publishedDate", "createdAt", "updatedAt"]
+    },
+    "Achievement": {
+      "title": "Achievement",
+      "description": "Student achievements in tahfidz, academics, robotics, language, and sports.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 180 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "eventName": { "type": "string", "maxLength": 160 },
+        "level": { "type": "string", "maxLength": 80 },
+        "year": { "type": "string", "maxLength": 12 },
+        "description": { "type": "string", "maxLength": 500 },
+        "imageUrl": { "type": "string", "maxLength": 450000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "eventName", "year", "createdAt", "updatedAt"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Testimonials from parents/guardians and alumni.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "maxLength": 120 },
+        "quote": { "type": "string", "maxLength": 700 },
+        "isSample": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "role", "quote", "isSample", "createdAt", "updatedAt"]
+    },
+    "Registration": {
+      "title": "Registration",
+      "description": "PII-protected online SPMB applicant submission. Public can create only; only verified administrators can read, update status, or delete.",
+      "type": "object",
+      "properties": {
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "birthPlace": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "birthDate": { "type": "string", "maxLength": 20, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "gender": { "type": "string", "enum": ["Laki-laki", "Perempuan"] },
+        "previousSchool": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "parentName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "whatsapp": { "type": "string", "minLength": 8, "maxLength": 24, "pattern": "^[0-9+\\-\\s]+$" },
+        "address": { "type": "string", "minLength": 5, "maxLength": 400 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["baru", "dihubungi", "terverifikasi", "diterima", "arsip"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentName", "birthPlace", "birthDate", "gender", "previousSchool", "parentName", "whatsapp", "address", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/settings/school": {
+      "schema": { "$ref": "#/entities/SchoolSettings" },
+      "description": "Singleton document storing editable school profile, branding, and contact info."
+    },
+    "/settings/spmb": {
+      "schema": { "$ref": "#/entities/SpmbSettings" },
+      "description": "Singleton document storing editable SPMB admission requirements, schedules, and fees."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Registry of additional administrators managed by existing admins."
+    },
+    "/gallery/{itemId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Publicly viewable gallery photos managed by admins."
+    },
+    "/news/{articleId}": {
+      "schema": { "$ref": "#/entities/NewsArticle" },
+      "description": "Publicly viewable news, activity reports, and announcements managed by admins."
+    },
+    "/achievements/{achievementId}": {
+      "schema": { "$ref": "#/entities/Achievement" },
+      "description": "Publicly viewable student achievements managed by admins."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Publicly viewable testimonials from parents and alumni managed by admins."
+    },
+    "/registrations/{regId}": {
+      "schema": { "$ref": "#/entities/Registration" },
+      "description": "Private PII collection for online SPMB registration records. Create-only for applicants, full access for admins."
+    }
+  }
+}

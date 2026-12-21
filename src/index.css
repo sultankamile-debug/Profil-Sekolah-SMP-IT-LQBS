@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-emerald-deep: #06281e;
+  --color-emerald-primary: #0a3b2c;
+  --color-emerald-mid: #0f5a43;
+  --color-emerald-soft: #e9f1ed;
+  --color-sage-canvas: #f2f6f4;
+  --color-ivory-canvas: #fafbf9;
+  --color-gold-accent: #c59f4d;
+  --color-gold-ink: #8c6b23;
+  --color-gold-soft: #f6efe0;
+  --color-ink-primary: #11221b;
+  --color-ink-secondary: #43574f;
+  --color-ink-muted: #647870;
+  --color-line-hairline: #dce4e0;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #fafbf9;
+    color: #11221b;
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0f5a43;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.islamic-lattice-subtle {
+  background-image:
+    linear-gradient(45deg, rgba(197, 159, 77, 0.08) 1px, transparent 1px),
+    linear-gradient(-45deg, rgba(197, 159, 77, 0.08) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.islamic-lattice-dark {
+  background-image:
+    linear-gradient(45deg, rgba(197, 159, 77, 0.09) 1px, transparent 1px),
+    linear-gradient(-45deg, rgba(197, 159, 77, 0.09) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

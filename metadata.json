@@ -1,0 +1,6 @@
+{
+  "name": "SMP IT Lampung Qur'anic Boarding School",
+  "description": "Website profil resmi dan penerimaan peserta didik baru (SPMB) SMP IT Lampung Qur'anic Boarding School — Pintar Ngaji, Jago IT.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
