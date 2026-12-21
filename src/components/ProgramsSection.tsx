@@ -55,7 +55,13 @@ export function ProgramsSection() {
                     alt={program.title}
                     fallbackTitle={program.fallbackLabel}
                     fallbackKind="program"
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 ${
+                      program.id === 'coding-robotik'
+                        ? 'object-[center_22%]'
+                        : program.id === 'bilingual-bahasa'
+                          ? 'object-[center_20%]'
+                          : 'object-center'
+                    }`}
                   />
                 </div>
 

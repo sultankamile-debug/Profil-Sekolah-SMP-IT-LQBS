@@ -109,7 +109,8 @@ service cloud.firestore {
       return data.keys().hasAll(['title', 'subtitle', 'isOpen', 'updatedAt'])
         && data.keys().hasOnly([
           'title', 'subtitle', 'academicYear', 'isOpen', 'overview',
-          'requirements', 'flowSteps', 'feeInfo', 'scheduleInfo', 'note', 'updatedAt'
+          'requirements', 'flowSteps', 'feeInfo', 'scheduleInfo', 'note',
+          'sheetsId', 'sheetsUrl', 'sheetsTitle', 'updatedAt'
         ])
         && isStrLen(data.title, 5, 180)
         && isStrLen(data.subtitle, 5, 200)
@@ -121,6 +122,9 @@ service cloud.firestore {
         && isOptStr(data, 'feeInfo', 2000)
         && isOptStr(data, 'scheduleInfo', 2000)
         && isOptStr(data, 'note', 1000)
+        && isOptStr(data, 'sheetsId', 120)
+        && isOptStr(data, 'sheetsUrl', 300)
+        && isOptStr(data, 'sheetsTitle', 160)
         && data.updatedAt is timestamp;
     }
 

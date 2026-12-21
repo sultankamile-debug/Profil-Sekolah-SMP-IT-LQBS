@@ -245,8 +245,10 @@ export function SpmbSection() {
                 </div>
 
                 <p className="text-sm text-[#43574F] bg-[#FAFBF9] border border-[#DCE4E0] rounded-sm p-4 leading-relaxed">
-                  Langkah berikutnya: silakan konfirmasi pendaftaran melalui WhatsApp panitia SPMB
-                  agar panitia dapat mengirimkan informasi resmi persyaratan, jadwal, dan biaya.
+                  Data pendaftaran Anda telah tersimpan aman di sistem sekolah dan siap direkap
+                  ke Google Sheets panitia SPMB. Langkah berikutnya: silakan konfirmasi pendaftaran
+                  melalui WhatsApp panitia agar panitia dapat mengirimkan informasi resmi
+                  persyaratan, jadwal, dan biaya.
                 </p>
 
                 <div className="flex flex-wrap gap-3">

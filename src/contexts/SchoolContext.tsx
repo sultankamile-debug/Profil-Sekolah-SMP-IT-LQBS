@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
+import { onAuthStateChanged, type User } from 'firebase/auth';
 import {
   DEFAULT_ACHIEVEMENTS,
   DEFAULT_GALLERY,
@@ -8,7 +8,15 @@ import {
   DEFAULT_SPMB_SETTINGS,
   DEFAULT_TESTIMONIALS,
 } from '../data/defaults';
-import { auth, BOOTSTRAPPED_ADMIN_EMAIL, googleProvider, testConnection } from '../lib/firebase';
+import {
+  auth,
+  BOOTSTRAPPED_ADMIN_EMAIL,
+  clearCachedAccessToken,
+  getCachedAccessToken,
+  signInWithGoogleSheets,
+  signOutFirebase,
+  testConnection,
+} from '../lib/firebase';
 import {
   checkIsRegisteredAdmin,
   fetchAchievements,
@@ -39,7 +47,10 @@ interface SchoolContextValue {
   user: User | null;
   authReady: boolean;
   isAdmin: boolean;
+  sheetsAccessToken: string | null;
   loginWithGoogle: () => Promise<void>;
+  reconnectGoogleSheets: () => Promise<string | null>;
+  clearSheetsToken: () => void;
   logout: () => Promise<void>;
 }
 
@@ -57,6 +68,7 @@ export function SchoolProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [sheetsAccessToken, setSheetsAccessToken] = useState<string | null>(null);
 
   const refreshContent = useCallback(async () => {
     setLoadingContent(true);
@@ -96,6 +108,7 @@ export function SchoolProvider({ children }: { children: React.ReactNode }) {
     const unsub = onAuthStateChanged(auth, async (nextUser) => {
       setUser(nextUser);
       if (nextUser && nextUser.emailVerified) {
+        setSheetsAccessToken(getCachedAccessToken());
         if (nextUser.email?.toLowerCase() === BOOTSTRAPPED_ADMIN_EMAIL.toLowerCase()) {
           setIsAdmin(true);
         } else {
@@ -103,6 +116,8 @@ export function SchoolProvider({ children }: { children: React.ReactNode }) {
           setIsAdmin(registered);
         }
       } else {
+        clearCachedAccessToken();
+        setSheetsAccessToken(null);
         setIsAdmin(false);
       }
       setAuthReady(true);
@@ -111,11 +126,24 @@ export function SchoolProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const loginWithGoogle = useCallback(async () => {
-    await signInWithPopup(auth, googleProvider);
+    const result = await signInWithGoogleSheets();
+    setSheetsAccessToken(result.accessToken);
+  }, []);
+
+  const reconnectGoogleSheets = useCallback(async () => {
+    const result = await signInWithGoogleSheets();
+    setSheetsAccessToken(result.accessToken);
+    return result.accessToken;
+  }, []);
+
+  const clearSheetsToken = useCallback(() => {
+    clearCachedAccessToken();
+    setSheetsAccessToken(null);
   }, []);
 
   const logout = useCallback(async () => {
-    await signOut(auth);
+    await signOutFirebase();
+    setSheetsAccessToken(null);
   }, []);
 
   return (
@@ -132,7 +160,10 @@ export function SchoolProvider({ children }: { children: React.ReactNode }) {
         user,
         authReady,
         isAdmin,
+        sheetsAccessToken,
         loginWithGoogle,
+        reconnectGoogleSheets,
+        clearSheetsToken,
         logout,
       }}
     >

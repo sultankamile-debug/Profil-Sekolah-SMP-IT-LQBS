@@ -1,13 +1,49 @@
 import { initializeApp } from 'firebase/app';
-import { getAuth, GoogleAuthProvider } from 'firebase/auth';
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signOut,
+  type User,
+} from 'firebase/auth';
 import { doc, getDocFromServer, getFirestore } from 'firebase/firestore';
 import firebaseConfig from '../../firebase-applet-config.json';
 
 const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
 export const auth = getAuth(app);
+
+export const SHEETS_SCOPES = ['https://www.googleapis.com/auth/spreadsheets'];
+
 export const googleProvider = new GoogleAuthProvider();
+SHEETS_SCOPES.forEach((scope) => googleProvider.addScope(scope));
 googleProvider.setCustomParameters({ prompt: 'select_account' });
+
+// Strict in-memory token cache (never stored in localStorage/sessionStorage)
+let cachedAccessToken: string | null = null;
+
+export function getCachedAccessToken(): string | null {
+  return cachedAccessToken;
+}
+
+export function clearCachedAccessToken(): void {
+  cachedAccessToken = null;
+}
+
+export async function signInWithGoogleSheets(): Promise<{
+  user: User;
+  accessToken: string | null;
+}> {
+  const result = await signInWithPopup(auth, googleProvider);
+  const credential = GoogleAuthProvider.credentialFromResult(result);
+  cachedAccessToken = credential?.accessToken || null;
+  return { user: result.user, accessToken: cachedAccessToken };
+}
+
+export async function signOutFirebase(): Promise<void> {
+  await signOut(auth);
+  cachedAccessToken = null;
+}
 
 export enum OperationType {
   CREATE = 'create',

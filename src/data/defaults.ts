@@ -10,8 +10,11 @@ import type {
 export const ASSETS = {
   heroCampus: '/assets/aistudio/AC1898C2-DF3F-4E98-8E9F-E164FF617ED6_L0_001_c843e371.jpg',
   logoOfficial: '/assets/aistudio/LOGO_LQBS_49dd06e6.jpg',
-  programTahfidz: '/src/assets/images/program_tahfidz_1797819147435.jpg',
-  programCoding: '/src/assets/images/program_coding_robotics_1797819145850.jpg',
+  programTahfidz:
+    '/assets/aistudio/1000014954_0da739c9ac9f223330627cc0090ad283-11_19_2025__10_01_31_AM_c3ceec2a.jpg',
+  programCoding:
+    '/assets/aistudio/1000011506_7a221763de057d734a831ca4d9963ff9-11_17_2025__10_42_53_AM_d0b91e2d.jpg',
+  programBilingual: '/assets/aistudio/DSC04079_fde455d2.JPG',
   facilityDormitory: '/src/assets/images/facility_dormitory_1797819146769.jpg',
   facilityMosque: '/src/assets/images/facility_mosque_1797819148503.jpg',
   facilityFutsal: '/src/assets/images/facility_futsal_campus_1797819147328.jpg',
@@ -146,7 +149,7 @@ export const CORE_PROGRAMS = [
       'Daily conversation & praktik komunikasi aktif',
       'Pembiasaan bahasa dalam aktivitas sekolah',
     ],
-    imageUrl: ASSETS.facilityMosque,
+    imageUrl: ASSETS.programBilingual,
     fallbackLabel: 'Pembiasaan Bilingual Arab & Inggris',
   },
 ];

@@ -38,6 +38,7 @@ import type {
   SpmbSettings,
 } from '../types/school';
 import { SchoolLogo } from './GeometricMark';
+import { GoogleSheetsSyncPanel } from './GoogleSheetsSyncPanel';
 import { ImageField } from './ImageField';
 import { SafeImage } from './SafeImage';
 
@@ -585,6 +586,11 @@ export function AdminDashboard({ onBackToSite }: AdminDashboardProps) {
         {/* TAB 1: Pendaftar SPMB */}
         {activeTab === 'registrations' && (
           <div className="mt-8 space-y-6">
+            <GoogleSheetsSyncPanel
+              registrations={registrations}
+              onNotice={showNotice}
+            />
+
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <h2 className="font-display text-3xl font-semibold text-[#0A3B2C]">

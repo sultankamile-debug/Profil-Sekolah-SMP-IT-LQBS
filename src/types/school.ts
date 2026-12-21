@@ -41,6 +41,9 @@ export interface SpmbSettings {
   feeInfo: string;
   scheduleInfo: string;
   note: string;
+  sheetsId?: string;
+  sheetsUrl?: string;
+  sheetsTitle?: string;
   updatedAt?: unknown;
 }
 

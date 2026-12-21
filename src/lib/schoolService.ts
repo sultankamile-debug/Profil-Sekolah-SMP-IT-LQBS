@@ -151,6 +151,9 @@ export async function saveSpmbSettings(data: SpmbSettings): Promise<void> {
       feeInfo: (data.feeInfo || '').trim().slice(0, 2000),
       scheduleInfo: (data.scheduleInfo || '').trim().slice(0, 2000),
       note: (data.note || '').trim().slice(0, 1000),
+      sheetsId: (data.sheetsId || '').trim().slice(0, 120),
+      sheetsUrl: (data.sheetsUrl || '').trim().slice(0, 300),
+      sheetsTitle: (data.sheetsTitle || '').trim().slice(0, 160),
       updatedAt: serverTimestamp(),
     };
     await setDoc(doc(db, 'settings', 'spmb'), payload);

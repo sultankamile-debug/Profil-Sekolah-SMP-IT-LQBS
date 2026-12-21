@@ -52,6 +52,9 @@
         "feeInfo": { "type": "string", "maxLength": 2000 },
         "scheduleInfo": { "type": "string", "maxLength": 2000 },
         "note": { "type": "string", "maxLength": 1000 },
+        "sheetsId": { "type": "string", "maxLength": 120 },
+        "sheetsUrl": { "type": "string", "maxLength": 300 },
+        "sheetsTitle": { "type": "string", "maxLength": 160 },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["title", "subtitle", "isOpen", "updatedAt"]
